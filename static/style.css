@@ -1,0 +1,303 @@
+
+/* =================================
+   CINE ESTRELLA - ESTILOS GENERALES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #101014;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* ENCABEZADO */
+
+header {
+    background: linear-gradient(135deg, #1b1b24, #390b13);
+    padding: 35px 20px;
+    text-align: center;
+    border-bottom: 4px solid #d4a017;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+}
+
+header h1 {
+    color: #f5c542;
+    font-size: 36px;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: #eeeeee;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+nav {
+    margin-top: 20px;
+}
+
+nav a,
+header > a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    background: #b51226;
+    padding: 11px 22px;
+    margin: 5px;
+    border-radius: 7px;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+nav a:hover,
+header > a:hover {
+    background: #e0aa25;
+    color: #171717;
+    transform: translateY(-3px);
+}
+
+/* CONTENEDORES */
+
+.contenedor {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.contenedor h2,
+.formulario h2 {
+    color: #f5c542;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 27px;
+}
+
+/* PELÍCULAS */
+
+.peliculas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.tarjeta {
+    background: #202027;
+    border: 1px solid #393943;
+    border-radius: 13px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    transition: 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-7px);
+    border-color: #d4a017;
+    box-shadow: 0 10px 25px rgba(212,160,23,0.15);
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    border-radius: 9px;
+    margin-bottom: 15px;
+}
+
+.tarjeta h3 {
+    color: #f5c542;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.tarjeta p {
+    color: #dddddd;
+    margin: 10px 0;
+    line-height: 1.5;
+}
+
+/* BOTONES */
+
+.boton {
+    display: inline-block;
+    width: 100%;
+    background: #b51226;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    text-decoration: none;
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.boton:hover {
+    background: #e0aa25;
+    color: #171717;
+    transform: scale(1.03);
+}
+
+/* FORMULARIOS */
+
+.formulario {
+    background: #202027;
+    width: 90%;
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 14px;
+    border: 1px solid #44404a;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+.formulario label {
+    display: block;
+    color: #f5c542;
+    margin: 18px 0 8px;
+    font-weight: bold;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+    width: 100%;
+    padding: 13px;
+    border-radius: 7px;
+    border: 1px solid #555;
+    background: #121218;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+.formulario input:focus,
+.formulario select:focus,
+.formulario textarea:focus {
+    border-color: #f5c542;
+    box-shadow: 0 0 5px rgba(245,197,66,0.4);
+}
+
+.formulario textarea {
+    resize: vertical;
+}
+
+/* MENSAJES */
+
+.mensaje {
+    background: #185c38;
+    color: white;
+    text-align: center;
+    padding: 13px;
+    margin: 15px 0;
+    border-radius: 7px;
+}
+
+/* RESEÑAS */
+
+.resena {
+    margin-bottom: 20px;
+}
+
+.resena h3 {
+    color: #f5c542;
+}
+
+/* RESERVACIÓN DE ASIENTOS */
+
+.pantalla {
+    background: linear-gradient(to bottom, #ffffff, #999999);
+    color: #111;
+    text-align: center;
+    padding: 12px;
+    width: 85%;
+    margin: 30px auto;
+    border-radius: 50% 50% 8px 8px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    box-shadow: 0 5px 20px rgba(255,255,255,0.25);
+}
+
+.asientos {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    max-width: 400px;
+    margin: 25px auto;
+}
+
+.asiento {
+    background: #198754;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.asiento:hover:not(:disabled) {
+    transform: scale(1.12);
+    background: #25b86e;
+}
+
+.asiento.seleccionado {
+    background: #1676d2;
+    box-shadow: 0 0 12px #1676d2;
+}
+
+.asiento.ocupado,
+.asiento:disabled {
+    background: #b51226;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    background: #08080b;
+    color: #aaaaaa;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+    border-top: 2px solid #d4a017;
+}
+
+/* DISEÑO PARA CELULARES */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    .contenedor {
+        width: 94%;
+    }
+
+    .formulario {
+        width: 94%;
+        padding: 20px;
+    }
+
+    .asientos {
+        gap: 7px;
+    }
+
+    .asiento {
+        padding: 10px 3px;
+        font-size: 12px;
+    }
+
+}

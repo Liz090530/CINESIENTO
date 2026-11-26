@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservar boleto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Reservacion de boletos</h1>
+    <a href="/">Volver al inicio</a>
+</header>
+
+<div class="formulario">
+
+    <h2>{{ pelicula.nombre }}</h2>
+
+    <p><b>Clasificacion:</b> {{ pelicula.calificacion }}</p>
+    <p><b>Genero:</b> {{ pelicula.genero }}</p>
+    <p><b>Duracion:</b> {{ pelicula.duracion }}</p>
+
+    {% with mensajes = get_flashed_messages() %}
+        {% for mensaje in mensajes %}
+            <div class="mensaje">{{ mensaje }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Nombre del cliente:</label>
+        <input type="text" name="nombre" required>
+
+        <label>Selecciona el horario:</label>
+
+        <select name="horario" id="horario" required>
+            {% for horario in horarios %}
+                <option value="{{ horario }}">{{ horario }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Selecciona tu asiento:</label>
+
+        <div class="pantalla">PANTALLA</div>
+
+        <div class="asientos">
+
+            {% for fila in ['A', 'B', 'C', 'D', 'E'] %}
+                {% for numero in range(1, 7) %}
+
+                    {% set asiento = fila ~ numero %}
+
+                    <button type="button"
+                        class="asiento"
+                        data-asiento="{{ asiento }}"
+                        onclick="seleccionarAsiento(this)">
+                        {{ asiento }}
+                    </button>
+
+                {% endfor %}
+            {% endfor %}
+
+        </div>
+
+        <input type="hidden" name="asiento" id="asiento">
+
+        <p>🟩 Disponible | 🟥 Ocupado | 🟦 Seleccionado</p>
+
+        <button type="submit" class="boton">
+            Confirmar reservacion
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+    function seleccionarAsiento(boton) {
+
+        if (boton.disabled) {
+            alert("Este asiento ya esta ocupado");
+            return;
+        }
+
+        document.querySelectorAll(".asiento").forEach(function(b) {
+            b.classList.remove("seleccionado");
+        });
+
+        boton.classList.add("seleccionado");
+
+        document.getElementById("asiento").value =
+            boton.dataset.asiento;
+    }
+
+    function actualizarAsientos() {
+
+        document.querySelectorAll(".asiento").forEach(function(boton) {
+
+            boton.classList.remove("seleccionado");
+            boton.disabled = false;
+            boton.classList.remove("ocupado");
+
+        });
+
+        document.getElementById("asiento").value = "";
+
+    }
+
+    document.getElementById("horario").addEventListener(
+        "change", actualizarAsientos
+    );
+
+    actualizarAsientos();
+
+</script>
+
+
+<!-- Codigo JavaScript -->
+<script>
+
+console.log("Bienvenido a Cine Estrella");
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    document.querySelectorAll("form").forEach(function(formulario) {
+
+        formulario.addEventListener("submit", function(event) {
+
+            if (document.getElementById("asiento").value == "") {
+
+                event.preventDefault();
+
+                alert("Por favor selecciona un asiento");
+
+            }
+
+        });
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

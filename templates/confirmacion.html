@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva confirmada - Cine Estrella</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>🎬 CINE ESTRELLA</h1>
+    <p>Reserva de boletos</p>
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/resenas">Dejar reseña</a>
+    </nav>
+</header>
+
+<div class="contenedor">
+
+    <div class="confirmacion">
+
+        <h2>✅ ¡Reserva confirmada!</h2>
+        <p class="subtitulo">Presenta este boleto en taquilla</p>
+
+        <div class="boleto">
+
+            <h3>{{ reserva.pelicula }}</h3>
+
+            <div class="datos-boleto">
+                <p><b>Cliente:</b> {{ reserva.cliente }}</p>
+                <p><b>Horario:</b> {{ reserva.horario }}</p>
+                <p><b>Asiento:</b> {{ reserva.asiento }}</p>
+                <p><b>Clasificacion:</b> {{ reserva.calificacion }}</p>
+                <p><b>Duracion:</b> {{ reserva.duracion }}</p>
+            </div>
+
+            <p class="folio"><b>Folio:</b> {{ reserva.folio }}</p>
+
+        </div>
+
+        <div class="acciones">
+            <a class="boton" href="/">Volver al inicio</a>
+            <a class="boton secundario"
+            href="{{ url_for('reservar', nombre=reserva.pelicula) }}">
+                 Reservar otro asiento
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>Cine Estrella - Proyecto escolar</p>
+</footer>
+
+</body>
+</html>

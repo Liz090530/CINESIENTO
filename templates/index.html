@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cine Estrella</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>🎬 CINE ESTRELLA</h1>
+    <p>¡Disfruta de las mejores peliculas!</p>
+
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/resenas">Dejar reseña</a>
+    </nav>
+</header>
+
+<div class="contenedor">
+
+    <h2>Peliculas disponibles</h2>
+
+    {% with mensajes = get_flashed_messages() %}
+        {% for mensaje in mensajes %}
+            <div class="mensaje">{{ mensaje }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="peliculas">
+
+        {% for pelicula in peliculas %}
+
+        <div class="tarjeta">
+
+            <img src="{{ url_for('static', filename='img/' + pelicula.imagen) }}"
+            alt="{{ pelicula.nombre }}">
+            <h3>{{ pelicula.nombre }}</h3>
+
+            <p><b>Clasificacion:</b> {{ pelicula.calificacion }}</p>
+            <p><b>Genero:</b> {{ pelicula.genero }}</p>
+            <p><b>Duracion:</b> {{ pelicula.duracion }}</p>
+
+            <a class="boton" href="{{ url_for('reservar', nombre=pelicula.nombre) }}">
+             Comprar boleto
+            </a>
+
+
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<footer>
+    <p>Cine Estrella - Proyecto escolar</p>
+</footer>
+
+</body>
+</html>

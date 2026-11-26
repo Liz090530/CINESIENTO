@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reseñas del cine</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>⭐ Opiniones de nuestros clientes</h1>
+    <a href="/">Volver al inicio</a>
+</header>
+
+<div class="formulario">
+
+    <h2>Deja tu reseña</h2>
+
+    {% with mensajes = get_flashed_messages() %}
+        {% for mensaje in mensajes %}
+            <div class="mensaje">{{ mensaje }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Tu nombre:</label>
+        <input type="text" name="nombre" required>
+
+        <label>Selecciona la pelicula:</label>
+
+        <select name="pelicula" required>
+            {% for pelicula in peliculas %}
+                <option value="{{ pelicula.nombre }}">
+                    {{ pelicula.nombre }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Calificacion:</label>
+
+        <select name="calificacion" required>
+            <option value="5">⭐⭐⭐⭐⭐ Excelente</option>
+            <option value="4">⭐⭐⭐⭐ Muy buena</option>
+            <option value="3">⭐⭐⭐ Buena</option>
+            <option value="2">⭐⭐ Regular</option>
+            <option value="1">⭐ Mala</option>
+        </select>
+
+        <label>Escribe tu comentario:</label>
+
+        <textarea name="comentario"
+                  rows="5"
+                  placeholder="¿Que te parecio la pelicula?"
+                  required></textarea>
+
+        <button type="submit" class="boton">
+            Publicar reseña
+        </button>
+
+    </form>
+
+</div>
+
+<div class="contenedor">
+
+    <h2>Reseñas de los clientes</h2>
+
+    {% for resena in resenas %}
+
+    <div class="tarjeta resena">
+
+        <h3>{{ resena.nombre }}</h3>
+
+        <p><b>Pelicula:</b> {{ resena.pelicula }}</p>
+
+        <p><b>Calificacion:</b>
+            {{ "⭐" * resena.calificacion }}
+        </p>
+
+        <p>{{ resena.comentario }}</p>
+
+    </div>
+
+    {% else %}
+
+        <p>Todavia no hay reseñas.</p>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
